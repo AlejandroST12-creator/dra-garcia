@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dra. Ana García — Médico Familiar en Querétaro</title>
+<meta name="description" content="Atención médica familiar con calidez humana en Querétaro. Consulta general, diabetes, hipertensión y más. Agenda por WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #1a5c45;
+    --verde-claro: #2d7a5f;
+    --verde-suave: #e8f2ee;
+    --crema: #faf8f4;
+    --crema-oscura: #f0ebe2;
+    --texto: #1c1c1c;
+    --texto-suave: #5a5a5a;
+    --blanco: #ffffff;
+    --acento: #c8a96e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--texto);
+    background: var(--crema);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(250,248,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(26,92,69,0.1);
+    transition: all 0.3s;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 600;
+    color: var(--verde); letter-spacing: 0.01em;
+  }
+
+  .nav-logo span { color: var(--acento); }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500; color: var(--texto-suave);
+    text-decoration: none; letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--verde); }
+
+  .nav-cta {
+    background: var(--verde); color: var(--blanco) !important;
+    padding: 0.55rem 1.3rem; border-radius: 50px;
+    font-size: 0.82rem !important; font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--verde-claro) !important; color: var(--blanco) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 5% 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 55%; height: 100%;
+    background: var(--verde-suave);
+    clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+    z-index: 0;
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--crema-oscura); border: 1px solid var(--acento);
+    padding: 0.4rem 1rem; border-radius: 50px; margin-bottom: 1.8rem;
+    font-size: 0.78rem; font-weight: 600; color: var(--verde);
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+
+  .hero-badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--acento); animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 4.5vw, 4rem);
+    font-weight: 600; line-height: 1.1;
+    color: var(--texto); margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero h1 em { color: var(--verde); font-style: italic; }
+
+  .hero-sub {
+    font-size: 1.05rem; color: var(--texto-suave);
+    line-height: 1.7; max-width: 480px; margin-bottom: 2.5rem;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--verde); color: var(--blanco);
+    padding: 0.9rem 1.8rem; border-radius: 50px;
+    font-size: 0.9rem; font-weight: 600; text-decoration: none;
+    transition: all 0.25s; box-shadow: 0 4px 20px rgba(26,92,69,0.25);
+  }
+  .btn-primary:hover { background: var(--verde-claro); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(26,92,69,0.3); }
+
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: transparent; color: var(--verde);
+    padding: 0.9rem 1.8rem; border-radius: 50px;
+    border: 1.5px solid var(--verde);
+    font-size: 0.9rem; font-weight: 600; text-decoration: none;
+    transition: all 0.25s;
+  }
+  .btn-secondary:hover { background: var(--verde-suave); }
+
+  .hero-image { position: relative; z-index: 1; }
+
+  .hero-card {
+    background: var(--blanco);
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 60px rgba(26,92,69,0.12);
+    position: relative;
+  }
+
+  .hero-card-icon {
+    width: 60px; height: 60px; border-radius: 16px;
+    background: var(--verde); display: flex; align-items: center;
+    justify-content: center; font-size: 1.6rem; margin-bottom: 1.5rem;
+  }
+
+  .hero-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem;
+    color: var(--texto);
+  }
+
+  .hero-card p { font-size: 0.9rem; color: var(--texto-suave); line-height: 1.6; margin-bottom: 1.5rem; }
+
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .stat {
+    background: var(--verde-suave); border-radius: 12px;
+    padding: 1rem; text-align: center;
+  }
+  .stat-n { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; color: var(--verde); }
+  .stat-l { font-size: 0.75rem; color: var(--texto-suave); margin-top: 2px; }
+
+  .floating-badge {
+    position: absolute; top: -16px; right: -16px;
+    background: var(--acento); color: var(--blanco);
+    padding: 0.6rem 1rem; border-radius: 50px;
+    font-size: 0.78rem; font-weight: 600;
+    box-shadow: 0 4px 16px rgba(200,169,110,0.4);
+  }
+
+  /* SECTION BASE */
+  section { padding: 6rem 5%; }
+  .section-label {
+    display: inline-block;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--verde);
+    border-bottom: 2px solid var(--acento); padding-bottom: 4px;
+    margin-bottom: 1.2rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 600; line-height: 1.2;
+    color: var(--texto); margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--texto-suave);
+    line-height: 1.7; max-width: 560px;
+  }
+
+  /* BENEFICIOS */
+  .beneficios { background: var(--blanco); }
+  .beneficios-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem; margin-top: 3.5rem;
+  }
+  .ben-card {
+    padding: 2rem; border-radius: 20px;
+    border: 1px solid rgba(26,92,69,0.1);
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .ben-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px; background: linear-gradient(90deg, var(--verde), var(--acento));
+    transform: scaleX(0); transition: transform 0.3s;
+  }
+  .ben-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(26,92,69,0.1); }
+  .ben-card:hover::before { transform: scaleX(1); }
+  .ben-icon { font-size: 2rem; margin-bottom: 1.2rem; }
+  .ben-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; margin-bottom: 0.6rem; }
+  .ben-text { font-size: 0.9rem; color: var(--texto-suave); line-height: 1.65; }
+
+  /* SERVICIOS */
+  .servicios { background: var(--crema); }
+  .servicios-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem; margin-top: 3.5rem;
+  }
+  .serv-card {
+    background: var(--blanco); border-radius: 20px;
+    padding: 2rem; border: 1px solid rgba(26,92,69,0.08);
+    transition: all 0.3s; cursor: default;
+  }
+  .serv-card:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(26,92,69,0.1); }
+  .serv-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+  .serv-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--verde-suave); display: flex;
+    align-items: center; justify-content: center; font-size: 1.3rem;
+  }
+  .serv-precio {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 600; color: var(--verde);
+  }
+  .serv-desde { font-size: 0.7rem; color: var(--texto-suave); display: block; text-align: right; }
+  .serv-nombre { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .serv-desc { font-size: 0.88rem; color: var(--texto-suave); line-height: 1.6; }
+
+  /* ABOUT */
+  .about {
+    background: var(--verde);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .about-content { color: var(--blanco); }
+  .about .section-label { color: var(--acento); border-color: var(--acento); }
+  .about .section-title { color: var(--blanco); }
+  .about .section-sub { color: rgba(255,255,255,0.75); max-width: 100%; }
+  .about-razones { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.2rem; }
+  .razon {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.2rem; border-radius: 16px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+  }
+  .razon-icon {
+    width: 36px; height: 36px; min-width: 36px; border-radius: 10px;
+    background: var(--acento); display: flex; align-items: center;
+    justify-content: center; font-size: 1rem;
+  }
+  .razon-titulo { font-size: 0.95rem; font-weight: 600; color: var(--blanco); margin-bottom: 3px; }
+  .razon-detalle { font-size: 0.85rem; color: rgba(255,255,255,0.7); line-height: 1.5; }
+  .about-mision {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 24px; padding: 2.5rem;
+  }
+  .about-mision-label {
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--acento); font-weight: 600; margin-bottom: 1rem;
+  }
+  .about-mision p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; line-height: 1.6; color: var(--blanco); font-weight: 500;
+  }
+
+  /* CONTACTO */
+  .contacto { background: var(--crema-oscura); }
+  .contacto-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: start; margin-top: 3.5rem;
+  }
+  .contacto-info { display: flex; flex-direction: column; gap: 1.2rem; }
+  .info-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.2rem; background: var(--blanco);
+    border-radius: 16px; border: 1px solid rgba(26,92,69,0.08);
+  }
+  .info-icon {
+    width: 42px; height: 42px; min-width: 42px; border-radius: 12px;
+    background: var(--verde-suave); display: flex;
+    align-items: center; justify-content: center; font-size: 1.1rem;
+  }
+  .info-label { font-size: 0.75rem; color: var(--texto-suave); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+  .info-valor { font-size: 0.95rem; font-weight: 500; color: var(--texto); margin-top: 2px; }
+  .contacto-cta {
+    background: var(--verde); border-radius: 24px;
+    padding: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  .contacto-cta h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; color: var(--blanco); font-weight: 600;
+  }
+  .contacto-cta p { font-size: 0.95rem; color: rgba(255,255,255,0.75); line-height: 1.65; }
+  .whatsapp-btn {
+    display: inline-flex; align-items: center; gap: 0.8rem;
+    background: #25D366; color: var(--blanco);
+    padding: 1rem 2rem; border-radius: 50px;
+    font-size: 0.95rem; font-weight: 600; text-decoration: none;
+    transition: all 0.25s; width: fit-content;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+  }
+  .whatsapp-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,0.45); }
+
+  /* FOOTER */
+  footer {
+    background: var(--texto); color: rgba(255,255,255,0.6);
+    padding: 2.5rem 5%; display: flex;
+    justify-content: space-between; align-items: center;
+    font-size: 0.85rem;
+  }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--blanco); font-weight: 600; }
+
+  /* ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding-top: 7rem; }
+    .hero::before { width: 100%; clip-path: none; top: auto; bottom: 0; height: 40%; }
+    .hero-image { display: none; }
+    .beneficios-grid { grid-template-columns: 1fr; }
+    .about { grid-template-columns: 1fr; padding: 4rem 5%; }
+    .contacto-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Dra. Ana <span>García</span></div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="https://wa.me/524420000000" class="nav-cta">Agendar cita</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content fade-in">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      Médico Familiar · Querétaro
+    </div>
+    <h1>Tu salud en manos <em>expertas</em>, cerca de ti</h1>
+    <p class="hero-sub">Atención médica familiar con calidez humana y compromiso profesional. Porque tu bienestar y el de tu familia merecen lo mejor.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/524420000000" class="btn-primary">
+        <span>💬</span> Agendar por WhatsApp
+      </a>
+      <a href="#servicios" class="btn-secondary">Ver servicios</a>
+    </div>
+  </div>
+
+  <div class="hero-image fade-in" style="animation-delay:0.2s">
+    <div class="hero-card">
+      <div class="floating-badge">✓ Atención inmediata</div>
+      <div class="hero-card-icon">🩺</div>
+      <h3>Consultorio Dra. García</h3>
+      <p>Medicina familiar integral para toda la familia, con el tiempo y la atención que cada paciente merece.</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-n">10+</div>
+          <div class="stat-l">Años de experiencia</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">5</div>
+          <div class="stat-l">Especialidades</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">24h</div>
+          <div class="stat-l">Respuesta WhatsApp</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">100%</div>
+          <div class="stat-l">Atención personalizada</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section class="beneficios" id="beneficios">
+  <div class="section-label">¿Por qué elegirnos?</div>
+  <h2 class="section-title">Atención médica que sí marca la diferencia</h2>
+  <div class="beneficios-grid">
+    <div class="ben-card fade-in">
+      <div class="ben-icon">🤝</div>
+      <div class="ben-title">Atención personalizada</div>
+      <p class="ben-text">Cada paciente recibe tiempo, escucha y un diagnóstico cuidadoso. Aquí no eres un número — eres una persona.</p>
+    </div>
+    <div class="ben-card fade-in" style="transition-delay:0.1s">
+      <div class="ben-icon">🏆</div>
+      <div class="ben-title">Experiencia y confianza</div>
+      <p class="ben-text">Años de práctica en medicina familiar avalan cada consulta, con actualización médica constante y continua.</p>
+    </div>
+    <div class="ben-card fade-in" style="transition-delay:0.2s">
+      <div class="ben-icon">⚡</div>
+      <div class="ben-title">Agenda en minutos</div>
+      <p class="ben-text">Escríbenos por WhatsApp y te respondemos de inmediato. Sin largas esperas ni trámites complicados.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="servicios" id="servicios">
+  <div class="section-label">Servicios</div>
+  <h2 class="section-title">Todo lo que necesitas en un solo lugar</h2>
+  <p class="section-sub">Atención médica completa para ti y tu familia, con precios accesibles y calidad profesional.</p>
+  <div class="servicios-grid">
+    <div class="serv-card fade-in">
+      <div class="serv-header">
+        <div class="serv-icon">🩺</div>
+        <div><span class="serv-desde">desde</span><div class="serv-precio">$350 MXN</div></div>
+      </div>
+      <div class="serv-nombre">Consulta General</div>
+      <p class="serv-desc">Evaluación completa, diagnóstico de enfermedades agudas y crónicas, prescripción de tratamiento y orientación para toda la familia.</p>
+    </div>
+    <div class="serv-card fade-in" style="transition-delay:0.1s">
+      <div class="serv-header">
+        <div class="serv-icon">🌿</div>
+        <div><span class="serv-desde">desde</span><div class="serv-precio">$350 MXN</div></div>
+      </div>
+      <div class="serv-nombre">Medicina Preventiva</div>
+      <p class="serv-desc">Revisiones periódicas, vacunación, orientación nutricional y recomendaciones para mantener tu salud en óptimas condiciones.</p>
+    </div>
+    <div class="serv-card fade-in" style="transition-delay:0.2s">
+      <div class="serv-header">
+        <div class="serv-icon">💉</div>
+        <div><span class="serv-desde">desde</span><div class="serv-precio">$400 MXN</div></div>
+      </div>
+      <div class="serv-nombre">Control de Diabetes</div>
+      <p class="serv-desc">Seguimiento médico especializado, monitoreo de glucosa, ajuste de tratamiento y educación para el manejo diario.</p>
+    </div>
+    <div class="serv-card fade-in" style="transition-delay:0.3s">
+      <div class="serv-header">
+        <div class="serv-icon">❤️</div>
+        <div><span class="serv-desde">desde</span><div class="serv-precio">$400 MXN</div></div>
+      </div>
+      <div class="serv-nombre">Control de Hipertensión</div>
+      <p class="serv-desc">Diagnóstico y manejo de presión arterial elevada, seguimiento continuo y recomendaciones para proteger tu corazón.</p>
+    </div>
+    <div class="serv-card fade-in" style="transition-delay:0.4s">
+      <div class="serv-header">
+        <div class="serv-icon">📋</div>
+        <div><span class="serv-desde">desde</span><div class="serv-precio">$200 MXN</div></div>
+      </div>
+      <div class="serv-nombre">Certificados Médicos</div>
+      <p class="serv-desc">Expedición de certificados para trabajo, escuela, trámites oficiales, deportes o cualquier fin que requieras.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="nosotros">
+  <div class="about-content fade-in">
+    <div class="section-label">Nuestra historia</div>
+    <h2 class="section-title">Una médico que sí te escucha</h2>
+    <p class="section-sub">La Dra. Ana García dedicó su carrera a algo simple pero poderoso: escuchar a sus pacientes. Llegó a Querétaro con la convicción de que la atención médica de calidad debe ser accesible, cercana y humana.</p>
+    <div class="about-razones">
+      <div class="razon">
+        <div class="razon-icon">⏱️</div>
+        <div>
+          <div class="razon-titulo">Trato humano y sin prisa</div>
+          <div class="razon-detalle">Cada consulta tiene el tiempo que necesita. La Dra. García escucha, explica y resuelve tus dudas con calma.</div>
+        </div>
+      </div>
+      <div class="razon">
+        <div class="razon-icon">👨‍👩‍👧</div>
+        <div>
+          <div class="razon-titulo">Atención para toda la familia</div>
+          <div class="razon-detalle">Desde niños hasta adultos mayores, atendemos a todos con el mismo nivel de cuidado y profesionalismo.</div>
+        </div>
+      </div>
+      <div class="razon">
+        <div class="razon-icon">💬</div>
+        <div>
+          <div class="razon-titulo">Comunicación directa</div>
+          <div class="razon-detalle">Agenda y da seguimiento a tu tratamiento por WhatsApp. Sin centralistas ni intermediarios.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="about-mision fade-in" style="transition-delay:0.2s">
+    <div class="about-mision-label">Nuestra misión</div>
+    <p>"Brindar atención médica familiar de alta calidad, con trato humano y compromiso genuino, acompañando a cada paciente en todas las etapas de la vida."</p>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="section-label">Contacto</div>
+  <h2 class="section-title">¿Listo para agendar tu cita?</h2>
+  <p class="section-sub">Escríbenos directamente por WhatsApp y te respondemos a la brevedad. Estamos aquí para ayudarte.</p>
+  <div class="contacto-grid">
+    <div class="contacto-info">
+      <div class="info-item fade-in">
+        <div class="info-icon">📱</div>
+        <div>
+          <div class="info-label">WhatsApp</div>
+          <div class="info-valor">442-000-0000</div>
+        </div>
+      </div>
+      <div class="info-item fade-in" style="transition-delay:0.1s">
+        <div class="info-icon">🕐</div>
+        <div>
+          <div class="info-label">Horario de atención</div>
+          <div class="info-valor">Lun–Vie: 9:00 am – 7:00 pm</div>
+          <div class="info-valor">Sáb: 9:00 am – 2:00 pm</div>
+        </div>
+      </div>
+      <div class="info-item fade-in" style="transition-delay:0.2s">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-label">Ubicación</div>
+          <div class="info-valor">Querétaro, Querétaro, México</div>
+        </div>
+      </div>
+    </div>
+    <div class="contacto-cta fade-in" style="transition-delay:0.15s">
+      <h3>Agenda tu cita hoy mismo</h3>
+      <p>Es rápido y sencillo. Solo mándanos un mensaje con tu nombre y el servicio que necesitas, y te confirmamos en minutos.</p>
+      <a href="https://wa.me/524420000000?text=Hola%20Dra.%20García%2C%20quisiera%20agendar%20una%20consulta" class="whatsapp-btn">
+        <span>💬</span> Escribir por WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Dra. Ana García</div>
+  <div>© 2025 Consultorio Dra. Ana García · Querétaro, México</div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
